@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Move With Joy | Fitness Coach</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --cream: #faf9f3;
+  --green: #799b76;
+  --dark-green: #304e3b;
+  --peach: #f4c9b5;
+  --yellow: #f3df9d;
+  --lavender: #e7e2f3;
+  --text: #303a32;
+  --muted: #81877e;
+  --white: #fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 88%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+header {
+  padding: 24px 0;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--dark-green);
+}
+
+.logo span { color: var(--green); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.nav-links a:hover { color: var(--green); }
+
+.btn {
+  display: inline-block;
+  background: var(--dark-green);
+  color: white;
+  padding: 14px 24px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: var(--green);
+  transform: translateY(-2px);
+}
+
+/* HERO */
+
+.hero {
+  padding: 55px 0 90px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.tag {
+  display: inline-block;
+  background: #e6eddf;
+  color: var(--dark-green);
+  border-radius: 30px;
+  padding: 9px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(45px, 6vw, 76px);
+  color: var(--dark-green);
+  margin-bottom: 24px;
+}
+
+h1 span {
+  color: var(--green);
+  font-style: italic;
+}
+
+.hero-text p {
+  max-width: 420px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+.hero-image {
+  height: 520px;
+  border-radius: 180px 180px 30px 30px;
+  background:
+    url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1000&q=85')
+    center/cover;
+  position: relative;
+}
+
+.floating-note {
+  position: absolute;
+  bottom: 35px;
+  left: -40px;
+  background: var(--yellow);
+  border-radius: 20px;
+  padding: 20px;
+  max-width: 180px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* STATS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: white;
+  padding: 35px;
+  border-radius: 25px;
+  gap: 20px;
+  text-align: center;
+  box-shadow: 0 10px 35px #304e3b08;
+}
+
+.stat strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+  color: var(--green);
+}
+
+.stat span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ABOUT */
+
+section { padding: 90px 0; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 75px;
+  align-items: center;
+}
+
+.about-image {
+  height: 460px;
+  border-radius: 30px;
+  background:
+    url('https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=85')
+    center/cover;
+}
+
+.section-label {
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-size: clamp(35px, 4vw, 49px);
+  color: var(--dark-green);
+  margin-bottom: 20px;
+}
+
+.about-content p,
+.section-intro {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.check-list {
+  list-style: none;
+  margin: 25px 0;
+}
+
+.check-list li {
+  padding: 9px 0;
+  font-size: 13px;
+}
+
+.check-list li::before {
+  content: "✓";
+  color: var(--green);
+  font-weight: 800;
+  margin-right: 12px;
+}
+
+/* SERVICES */
+
+.services {
+  background: #f0f3e9;
+}
+
+.section-center {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-center .section-intro {
+  max-width: 500px;
+  margin: auto;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.service-card {
+  padding: 35px 28px;
+  background: white;
+  border-radius: 25px;
+  transition: .3s;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+}
+
+.service-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  margin-bottom: 25px;
+}
+
+.peach { background: #fae5da; }
+.yellow { background: #f8f0cf; }
+.lavender { background: var(--lavender); }
+
+.service-card h3 {
+  color: var(--dark-green);
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* PHILOSOPHY */
+
+.philosophy {
+  background: var(--peach);
+  text-align: center;
+  border-radius: 35px;
+  padding: 75px 30px;
+}
+
+.philosophy h2 {
+  max-width: 650px;
+  margin: auto auto 20px;
+}
+
+.philosophy p {
+  color: #76665e;
+  font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+}
+
+.contact-info p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.contact-details {
+  margin-top: 30px;
+  line-height: 2.3;
+  font-size: 14px;
+}
+
+.contact-details strong { color: var(--dark-green); }
+
+form {
+  display: grid;
+  gap: 15px;
+}
+
+input, textarea {
+  border: 1px solid #e4e6dc;
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--green);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+footer {
+  padding: 30px 0;
+  border-top: 1px solid #e8e9df;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+  .nav-links { display: none; }
+
+  .hero-grid, .about-grid, .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero-image { height: 430px; }
+
+  .service-grid { grid-template-columns: 1fr 1fr; }
+
+  .floating-note { left: 10px; }
+}
+
+@media(max-width: 550px) {
+  .container { width: 90%; }
+
+  section { padding: 65px 0; }
+
+  .service-grid { grid-template-columns: 1fr; }
+
+  .stats { padding: 20px 10px; }
+
+  .stat strong { font-size: 26px; }
+
+  .stat span { font-size: 10px; }
+
+  .hero { padding-top: 30px; }
+
+  .hero-image { height: 350px; }
+
+  .floating-note { bottom: 15px; }
+}
+
+/* button */
+.button-container {
+    display: flex;
+    justify-content: center; /* Horizontal */
+    align-items: center;     /* Vertical */
+    min-height: 100vh;
+}
+
+.my-button {
+    background: black;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.my-button:hover {
+    background: green;
+}
+</style>
+</head>
+
+<body>
+
+<div class="button-container">
+    <a href="theCoach.html" class="my-button">
+        Coach Joy with love
+    </a>
+</div>
+</body>
+</html>
